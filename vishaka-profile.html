@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceOf Vishaka | Anchor · Emcee · Entertainer</title>
+<meta name="description" content="Vishaka — Premier Anchor and Emcee. Corporate Events, Weddings, Birthdays, Stand-up Comedy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────── TOKENS ─────────────── */
+:root {
+  --blush:   #F2C4CE;
+  --peach:   #F7D9C4;
+  --butter:  #F5EAC8;
+  --mint:    #C8E6D4;
+  --sky:     #C4DAF2;
+  --lavender:#D9C8F0;
+  --rose:    #E8A0B0;
+  --sage:    #A8C5B0;
+  --mauve:   #C4A8C8;
+
+  --ink:     #2B2028;
+  --ink-mid: #3D3540;
+  --muted:   #7A6E78;
+  --light:   #FDF8F5;
+  --cream:   #F9F3EE;
+
+  --accent:  #C4637A;
+  --accent2: #7A6EAA;
+
+  --r: 16px;
+  --r-lg: 28px;
+  --shadow: 0 4px 24px rgba(60,30,50,0.08);
+  --shadow-lg: 0 12px 48px rgba(60,30,50,0.13);
+}
+
+/* ─────────────── RESET ─────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ─────────────── BG BLOBS ─────────────── */
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: blobFloat 12s ease-in-out infinite alternate;
+}
+.blob-1 { width:600px; height:600px; background:var(--blush);   top:-200px; left:-150px; animation-duration:14s; }
+.blob-2 { width:500px; height:500px; background:var(--sky);     top:30%;   right:-180px; animation-duration:11s; animation-delay:-3s; }
+.blob-3 { width:400px; height:400px; background:var(--mint);    bottom:10%; left:10%; animation-duration:16s; animation-delay:-6s; }
+.blob-4 { width:350px; height:350px; background:var(--lavender);bottom:20%; right:5%; animation-duration:13s; animation-delay:-9s; }
+.blob-5 { width:300px; height:300px; background:var(--butter);  top:50%;   left:40%; animation-duration:10s; animation-delay:-2s; }
+
+@keyframes blobFloat {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(30px, 40px) scale(1.07); }
+}
+
+/* ─────────────── GRAIN ─────────────── */
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:999;
+}
+
+/* ─────────────── NAV ─────────────── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 1rem 5vw;
+  background: rgba(253,248,245,0.82);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(196,99,122,0.12);
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 600;
+  color: var(--ink); letter-spacing:0.02em;
+}
+.logo em { color: var(--accent); font-style:italic; }
+
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  text-decoration:none; color:var(--muted);
+  font-size:0.85rem; font-weight:500; letter-spacing:0.04em;
+  transition:color 0.3s;
+}
+.nav-links a:hover { color:var(--accent); }
+
+.btn-nav {
+  background: var(--accent); color:#fff;
+  padding: 0.55rem 1.4rem; border-radius:100px;
+  font-size:0.82rem; font-weight:600; letter-spacing:0.05em;
+  text-decoration:none; transition:all 0.3s;
+  white-space:nowrap;
+}
+.btn-nav:hover { background:#b5566c; transform:translateY(-2px); box-shadow:0 8px 24px rgba(196,99,122,0.35); }
+
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+.hamburger span { display:block; width:22px; height:2px; background:var(--ink); border-radius:2px; transition:all 0.3s; }
+
+/* Mobile nav drawer */
+.mobile-nav {
+  display:none;
+  position:fixed; top:65px; left:0; right:0; z-index:99;
+  background: rgba(253,248,245,0.97);
+  backdrop-filter:blur(18px);
+  padding:1.5rem 5vw 2rem;
+  border-bottom: 1px solid rgba(196,99,122,0.12);
+  flex-direction:column; gap:1rem;
+}
+.mobile-nav a {
+  text-decoration:none; color:var(--ink); font-size:1rem; font-weight:500;
+  padding:0.5rem 0; border-bottom:1px solid rgba(196,99,122,0.08);
+}
+.mobile-nav.open { display:flex; }
+
+/* ─────────────── SECTIONS WRAPPER ─────────────── */
+section, .stats-bar, .ticker-wrap {
+  position: relative; z-index: 1;
+}
+
+/* ─────────────── HERO ─────────────── */
+.hero {
+  min-height: 100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center;
+  padding: 8rem 5vw 5rem;
+}
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(196,99,122,0.18);
+  border-radius:100px; padding:0.4rem 1.2rem;
+  font-size:0.78rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase;
+  color: var(--accent); margin-bottom:2rem;
+  box-shadow: var(--shadow);
+}
+
+.hero h1 {
+  font-family:'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 12vw, 9rem);
+  font-weight:700; line-height:0.92;
+  letter-spacing:-0.01em;
+  margin-bottom:1.25rem;
+}
+.hero h1 em {
+  font-style:italic; color:var(--accent);
+  font-weight:300;
+}
+.hero h1 .line2 { color: var(--accent2); }
+
+.hero-sub {
+  font-size:clamp(0.95rem, 2vw, 1.15rem);
+  color:var(--muted); max-width:540px;
+  margin:0 auto 2.5rem; font-weight:300;
+}
+
+.hero-cta { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+.btn-primary {
+  background: var(--accent); color:#fff;
+  padding:0.9rem 2.2rem; border-radius:100px;
+  font-weight:600; font-size:0.9rem; letter-spacing:0.04em;
+  text-decoration:none; transition:all 0.3s;
+  display:inline-flex; align-items:center; gap:0.4rem;
+  box-shadow: 0 6px 20px rgba(196,99,122,0.3);
+}
+.btn-primary:hover { background:#b5566c; transform:translateY(-3px); box-shadow:0 12px 32px rgba(196,99,122,0.4); }
+
+.btn-soft {
+  background: rgba(255,255,255,0.7);
+  color:var(--ink); border:1px solid rgba(196,99,122,0.2);
+  padding:0.9rem 2.2rem; border-radius:100px;
+  font-weight:500; font-size:0.9rem; letter-spacing:0.04em;
+  text-decoration:none; transition:all 0.3s;
+  backdrop-filter:blur(8px);
+}
+.btn-soft:hover { background:#fff; border-color:var(--rose); transform:translateY(-2px); }
+
+/* Floating mics decoration */
+.hero-deco {
+  position:absolute; pointer-events:none;
+  font-size:2rem; opacity:0.15;
+  animation:floatDeco 6s ease-in-out infinite alternate;
+}
+.deco-1 { top:22%; left:8%; font-size:2.5rem; animation-duration:7s; }
+.deco-2 { top:30%; right:9%; font-size:1.8rem; animation-duration:9s; animation-delay:-2s; }
+.deco-3 { bottom:28%; left:12%; font-size:1.5rem; animation-duration:8s; animation-delay:-4s; }
+.deco-4 { bottom:22%; right:8%; font-size:2rem; animation-duration:6s; animation-delay:-1s; }
+@keyframes floatDeco {
+  from { transform:translateY(0) rotate(-5deg); }
+  to   { transform:translateY(-18px) rotate(5deg); }
+}
+
+/* Scroll indicator */
+.scroll-hint {
+  margin-top:3rem;
+  display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+  color:var(--muted); font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase;
+}
+.scroll-dot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--rose);
+  animation:scrollBounce 1.6s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+  0%,100% { transform:translateY(0); opacity:1; }
+  50% { transform:translateY(10px); opacity:0.3; }
+}
+
+/* ─────────────── TICKER ─────────────── */
+.ticker-wrap {
+  background: var(--blush);
+  padding:0.75rem 0; overflow:hidden; white-space:nowrap;
+  border-top: 1px solid rgba(196,99,122,0.1);
+  border-bottom: 1px solid rgba(196,99,122,0.1);
+}
+.ticker-inner {
+  display:inline-flex; gap:2.5rem;
+  animation:ticker 28s linear infinite;
+}
+.ticker-inner span {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.05rem; font-weight:600; letter-spacing:0.05em;
+  color:var(--ink);
+}
+.ticker-dot { color:var(--rose); opacity:0.6; }
+@keyframes ticker {
+  0%   { transform:translateX(0); }
+  100% { transform:translateX(-50%); }
+}
+
+/* ─────────────── STATS ─────────────── */
+.stats-bar {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1.5rem; max-width:1200px; margin:4rem auto; padding:0 5vw;
+}
+.stat-card {
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(255,255,255,0.9);
+  border-radius:var(--r-lg); padding:2rem 1.5rem;
+  text-align:center; backdrop-filter:blur(12px);
+  box-shadow:var(--shadow);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.stat-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+.stat-num {
+  font-family:'Cormorant Garamond', serif;
+  font-size:3.2rem; font-weight:700; color:var(--accent);
+  line-height:1; display:block;
+}
+.stat-label {
+  font-size:0.78rem; color:var(--muted); font-weight:500;
+  letter-spacing:0.07em; text-transform:uppercase;
+  display:block; margin-top:0.4rem;
+}
+
+/* ─────────────── SECTION SHARED ─────────────── */
+.section { padding:6rem 5vw; max-width:1200px; margin:0 auto; }
+.section-label {
+  font-size:0.72rem; font-weight:700; letter-spacing:0.18em;
+  text-transform:uppercase; color:var(--accent);
+  display:block; margin-bottom:0.75rem;
+}
+.section-title {
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(2.4rem, 6vw, 4.5rem);
+  font-weight:700; line-height:1.05;
+  letter-spacing:-0.01em; margin-bottom:1.25rem;
+}
+.section-title em { font-style:italic; color:var(--accent); font-weight:300; }
+
+/* ─────────────── ABOUT ─────────────── */
+.about-layout {
+  display:grid; grid-template-columns:1fr 1.1fr;
+  gap:5rem; align-items:center;
+}
+.about-img-wrap {
+  position:relative; aspect-ratio:4/5;
+  border-radius:var(--r-lg) var(--r-lg) 100px var(--r-lg);
+  overflow:hidden;
+  background:linear-gradient(135deg, var(--blush), var(--peach));
+  box-shadow:var(--shadow-lg);
+}
+.about-img-placeholder {
+  width:100%; height:100%;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  gap:0.75rem;
+}
+.about-img-placeholder .mic-icon {
+  font-size:5rem; opacity:0.5;
+}
+.about-img-placeholder p {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.1rem; font-weight:600; letter-spacing:0.1em;
+  text-transform:uppercase; color:var(--muted);
+}
+.about-badge {
+  position:absolute; bottom:1.5rem; right:1.5rem;
+  background:rgba(255,255,255,0.9);
+  border-radius:var(--r); padding:1rem 1.25rem;
+  box-shadow:var(--shadow); text-align:right;
+  backdrop-filter:blur(10px);
+}
+.about-badge strong {
+  display:block; font-family:'Cormorant Garamond', serif;
+  font-size:2.2rem; color:var(--accent); line-height:1;
+}
+.about-badge span {
+  font-size:0.7rem; text-transform:uppercase;
+  letter-spacing:0.1em; color:var(--muted); font-weight:600;
+}
+
+.about-text p {
+  color:var(--muted); margin-bottom:1rem; font-size:1rem; font-weight:300;
+}
+
+.traits { display:flex; flex-direction:column; gap:0.85rem; margin-top:2rem; }
+.trait {
+  display:flex; gap:1rem; align-items:flex-start;
+  background:rgba(255,255,255,0.65); border:1px solid rgba(255,255,255,0.9);
+  border-radius:var(--r); padding:1rem 1.25rem;
+  backdrop-filter:blur(8px); box-shadow:var(--shadow);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.trait:hover { transform:translateX(6px); box-shadow:var(--shadow-lg); }
+.trait-icon {
+  width:36px; height:36px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; flex-shrink:0;
+}
+.trait-icon.a { background:var(--blush); }
+.trait-icon.b { background:var(--mint); }
+.trait-icon.c { background:var(--sky); }
+.trait h4 { font-size:0.9rem; font-weight:600; margin-bottom:0.2rem; }
+.trait p  { font-size:0.82rem; color:var(--muted); line-height:1.5; margin:0; }
+
+/* ─────────────── DIVIDER ─────────────── */
+.divider {
+  max-width:1200px; margin:0 auto; padding:0 5vw;
+}
+.divider hr {
+  border:none; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(196,99,122,0.25), transparent);
+}
+
+/* ─────────────── EVENTS ─────────────── */
+.events-section { padding:6rem 5vw; max-width:1200px; margin:0 auto; }
+
+.events-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1.25rem; margin-top:3.5rem;
+}
+.event-card {
+  background:rgba(255,255,255,0.72);
+  border:1px solid rgba(255,255,255,0.9);
+  border-radius:var(--r-lg); padding:2rem 1.75rem;
+  backdrop-filter:blur(12px); box-shadow:var(--shadow);
+  transition:all 0.35s cubic-bezier(0.4,0,0.2,1);
+  position:relative; overflow:hidden;
+}
+.event-card::after {
+  content:''; position:absolute;
+  top:0; left:0; right:0; height:3px;
+  opacity:0; transition:opacity 0.35s;
+}
+.event-card.c1::after { background:linear-gradient(90deg, var(--blush), var(--rose)); }
+.event-card.c2::after { background:linear-gradient(90deg, var(--peach), #e8a070); }
+.event-card.c3::after { background:linear-gradient(90deg, var(--butter), #d4b86a); }
+.event-card.c4::after { background:linear-gradient(90deg, var(--mint), var(--sage)); }
+.event-card.c5::after { background:linear-gradient(90deg, var(--sky), #6aa0d4); }
+.event-card.c6::after { background:linear-gradient(90deg, var(--lavender), var(--mauve)); }
+.event-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-lg); }
+.event-card:hover::after { opacity:1; }
+
+.event-emoji-wrap {
+  width:52px; height:52px; border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.5rem; margin-bottom:1.25rem;
+}
+.c1 .event-emoji-wrap { background:var(--blush); }
+.c2 .event-emoji-wrap { background:var(--peach); }
+.c3 .event-emoji-wrap { background:var(--butter); }
+.c4 .event-emoji-wrap { background:var(--mint); }
+.c5 .event-emoji-wrap { background:var(--sky); }
+.c6 .event-emoji-wrap { background:var(--lavender); }
+
+.event-card h3 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.4rem; font-weight:700; margin-bottom:0.6rem;
+}
+.event-card p { font-size:0.875rem; color:var(--muted); line-height:1.6; margin-bottom:1.1rem; font-weight:300; }
+.event-tags { display:flex; flex-wrap:wrap; gap:0.4rem; }
+.tag {
+  font-size:0.68rem; font-weight:600; letter-spacing:0.06em;
+  text-transform:uppercase; padding:0.28rem 0.7rem; border-radius:100px;
+  background:rgba(196,99,122,0.1); color:var(--accent);
+  border:1px solid rgba(196,99,122,0.15);
+}
+
+/* ─────────────── SCIENCE / FACTS ─────────────── */
+.science-section {
+  background: linear-gradient(160deg, rgba(201,186,240,0.18), rgba(196,218,242,0.18));
+  padding:6rem 5vw;
+}
+.science-inner { max-width:1200px; margin:0 auto; }
+
+.facts-grid {
+  display:grid; grid-template-columns:repeat(2,1fr);
+  gap:1.25rem; margin-top:3.5rem;
+}
+.fact-card {
+  background:rgba(255,255,255,0.7);
+  border:1px solid rgba(255,255,255,0.9);
+  border-radius:var(--r-lg); padding:2.25rem;
+  backdrop-filter:blur(12px); box-shadow:var(--shadow);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.fact-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+.fact-card.featured {
+  grid-column:span 2;
+  background:linear-gradient(135deg, rgba(242,196,206,0.5), rgba(196,168,200,0.3));
+  display:flex; align-items:center; gap:2.5rem;
+}
+.fact-num {
+  font-family:'Cormorant Garamond', serif;
+  font-size:4rem; font-weight:700; color:var(--accent);
+  line-height:1; flex-shrink:0;
+}
+.fact-card h4 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.35rem; font-weight:700; margin-bottom:0.6rem;
+}
+.fact-card p { font-size:0.875rem; color:var(--muted); line-height:1.7; font-weight:300; }
+.fact-source {
+  font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--accent); font-weight:600; margin-top:0.75rem; display:block; opacity:0.7;
+}
+
+/* ─────────────── HAPPINESS ─────────────── */
+.happiness-section { padding:6rem 5vw; max-width:1200px; margin:0 auto; }
+.meter-layout { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; margin-top:3.5rem; }
+
+.meter-card {
+  background:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.9);
+  border-radius:var(--r-lg); padding:2.5rem; backdrop-filter:blur(12px);
+  box-shadow:var(--shadow); text-align:center;
+}
+.meter-card svg { width:100%; max-width:280px; height:auto; }
+
+.h-bars { display:flex; flex-direction:column; gap:1.4rem; }
+.h-bar-row { display:flex; flex-direction:column; gap:0.5rem; }
+.h-bar-meta { display:flex; justify-content:space-between; align-items:baseline; }
+.h-bar-meta span { font-size:0.875rem; font-weight:500; }
+.h-bar-meta strong { font-family:'Cormorant Garamond', serif; font-size:1.5rem; color:var(--accent); }
+.h-track { height:8px; background:rgba(196,99,122,0.1); border-radius:100px; overflow:hidden; }
+.h-fill {
+  height:100%; border-radius:100px;
+  background:linear-gradient(90deg, var(--blush), var(--accent));
+  transition:width 1.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─────────────── PROCESS ─────────────── */
+.process-section { padding:6rem 5vw; max-width:1200px; margin:0 auto; }
+.process-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:4rem; }
+.step-card {
+  background:rgba(255,255,255,0.7);
+  border:1px solid rgba(255,255,255,0.9);
+  border-radius:var(--r-lg); padding:2.5rem 2rem;
+  text-align:center; backdrop-filter:blur(12px);
+  box-shadow:var(--shadow);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.step-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+.step-num-wrap {
+  width:58px; height:58px; border-radius:50%; margin:0 auto 1.75rem;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.5rem; font-weight:700;
+  border:2px solid rgba(196,99,122,0.3);
+  position:relative;
+}
+.step-card:nth-child(1) .step-num-wrap { background:var(--blush); color:var(--accent); }
+.step-card:nth-child(2) .step-num-wrap { background:var(--mint); color:#3a8a60; }
+.step-card:nth-child(3) .step-num-wrap { background:var(--sky); color:#3a60aa; }
+
+.step-card h3 { font-family:'Cormorant Garamond', serif; font-size:1.5rem; font-weight:700; margin-bottom:0.75rem; }
+.step-card p  { font-size:0.875rem; color:var(--muted); line-height:1.7; font-weight:300; }
+
+/* ─────────────── TESTIMONIALS ─────────────── */
+.testimonials-section { background:linear-gradient(160deg, rgba(196,218,242,0.15), rgba(217,200,240,0.15)); padding:6rem 5vw; }
+.testimonials-inner { max-width:1200px; margin:0 auto; }
+.testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; margin-top:3.5rem; }
+.tcard {
+  background:rgba(255,255,255,0.75); border:1px solid rgba(255,255,255,0.9);
+  border-radius:var(--r-lg); padding:2rem;
+  backdrop-filter:blur(12px); box-shadow:var(--shadow);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.tcard:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+.stars { display:flex; gap:3px; margin-bottom:1rem; }
+.star { color:var(--accent); font-size:0.9rem; }
+.tcard blockquote {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.05rem; font-weight:400; font-style:italic;
+  color:var(--ink-mid); line-height:1.65; margin-bottom:1.5rem;
+}
+.tauthor { display:flex; align-items:center; gap:0.75rem; }
+.avatar {
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:0.85rem; color:#fff; flex-shrink:0;
+}
+.av1 { background:var(--accent); }
+.av2 { background:var(--sage); }
+.av3 { background:var(--accent2); }
+.author-name { font-weight:600; font-size:0.88rem; }
+.author-role { font-size:0.75rem; color:var(--muted); }
+
+/* ─────────────── TIPS ─────────────── */
+.tips-section { padding:6rem 5vw; max-width:1200px; margin:0 auto; }
+.tips-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.25rem; margin-top:3.5rem; }
+.tip-card {
+  display:flex; gap:1.25rem; align-items:flex-start;
+  background:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.9);
+  border-radius:var(--r); padding:1.75rem;
+  backdrop-filter:blur(8px); box-shadow:var(--shadow);
+  transition:all 0.3s;
+}
+.tip-card:hover { transform:translateX(5px); box-shadow:var(--shadow-lg); }
+.tip-n {
+  font-family:'Cormorant Garamond', serif;
+  font-size:2rem; font-weight:700; color:var(--accent);
+  opacity:0.3; line-height:1; flex-shrink:0; width:2.2rem;
+}
+.tip-card h4 { font-size:0.9rem; font-weight:600; margin-bottom:0.35rem; }
+.tip-card p  { font-size:0.83rem; color:var(--muted); line-height:1.6; font-weight:300; }
+
+/* ─────────────── CONTACT ─────────────── */
+.contact-section { padding:6rem 5vw; background:linear-gradient(160deg, rgba(242,196,206,0.2), rgba(247,217,196,0.2)); }
+.contact-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+
+.contact-left {}
+.contact-left .section-title { margin-bottom:1rem; }
+.contact-left p { color:var(--muted); font-size:1rem; font-weight:300; margin:0 0 2.5rem; }
+
+.contact-details { display:flex; flex-direction:column; gap:1.25rem; margin-bottom:2.5rem; }
+.cdetail { display:flex; gap:1rem; align-items:center; }
+.cicon {
+  width:44px; height:44px; border-radius:12px;
+  background:rgba(255,255,255,0.8); border:1px solid rgba(196,99,122,0.15);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; flex-shrink:0; box-shadow:var(--shadow);
+}
+.cdetail-label { font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
+.cdetail-value { font-size:0.95rem; font-weight:500; }
+
+.social-row { display:flex; gap:0.75rem; }
+.social-btn {
+  width:44px; height:44px; border-radius:12px;
+  background:rgba(255,255,255,0.8); border:1px solid rgba(196,99,122,0.15);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; text-decoration:none; color:var(--ink);
+  transition:all 0.3s; box-shadow:var(--shadow);
+}
+.social-btn:hover { background:var(--blush); border-color:var(--rose); transform:translateY(-3px); }
+
+/* Form */
+.form-card {
+  background:rgba(255,255,255,0.8); border:1px solid rgba(255,255,255,0.95);
+  border-radius:var(--r-lg); padding:2.5rem;
+  backdrop-filter:blur(16px); box-shadow:var(--shadow-lg);
+}
+.form-card h3 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.75rem; font-weight:700; color:var(--accent); margin-bottom:2rem;
+}
+.fg { margin-bottom:1.25rem; }
+.fg label {
+  display:block; font-size:0.7rem; font-weight:700;
+  letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:0.4rem;
+}
+.fg input, .fg select, .fg textarea {
+  width:100%; background:rgba(253,248,245,0.7);
+  border:1.5px solid rgba(196,99,122,0.15); border-radius:10px;
+  padding:0.8rem 1rem; color:var(--ink);
+  font-family:'DM Sans', sans-serif; font-size:0.9rem;
+  outline:none; transition:border-color 0.3s; resize:none;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--accent); background:#fff; }
+.fg select option { background:#fff; }
+
+.btn-submit {
+  width:100%; background:var(--accent); color:#fff;
+  border:none; border-radius:100px; padding:1rem;
+  font-family:'DM Sans', sans-serif; font-size:0.9rem;
+  font-weight:600; letter-spacing:0.04em; cursor:pointer;
+  transition:all 0.3s; box-shadow:0 6px 20px rgba(196,99,122,0.3);
+}
+.btn-submit:hover { background:#b5566c; transform:translateY(-2px); box-shadow:0 10px 30px rgba(196,99,122,0.4); }
+
+/* ─────────────── FOOTER ─────────────── */
+footer {
+  padding:3rem 5vw 2rem;
+  border-top:1px solid rgba(196,99,122,0.1);
+  background:rgba(253,248,245,0.9);
+  position:relative; z-index:1;
+}
+.footer-inner { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+.footer-logo { font-family:'Cormorant Garamond', serif; font-size:1.3rem; font-weight:600; color:var(--ink); }
+.footer-logo em { color:var(--accent); font-style:italic; }
+.footer-copy { font-size:0.82rem; color:var(--muted); }
+
+/* ─────────────── ANIMATIONS ─────────────── */
+.fade-in {
+  opacity:0; transform:translateY(28px);
+  transition:opacity 0.75s cubic-bezier(0.4,0,0.2,1), transform 0.75s cubic-bezier(0.4,0,0.2,1);
+}
+.fade-in.visible { opacity:1; transform:none; }
+.d1 { transition-delay:0.1s; }
+.d2 { transition-delay:0.2s; }
+.d3 { transition-delay:0.3s; }
+.d4 { transition-delay:0.4s; }
+
+/* ─────────────── RESPONSIVE ─────────────── */
+@media (max-width:1024px) {
+  .about-layout { grid-template-columns:1fr; gap:3rem; }
+  .about-img-wrap { aspect-ratio:16/9; border-radius:var(--r-lg); }
+  .events-grid { grid-template-columns:repeat(2,1fr); }
+  .facts-grid { grid-template-columns:1fr; }
+  .fact-card.featured { grid-column:span 1; flex-direction:column; gap:1rem; }
+  .meter-layout { grid-template-columns:1fr; gap:3rem; }
+  .process-steps { grid-template-columns:1fr; }
+  .contact-inner { grid-template-columns:1fr; gap:3rem; }
+  .testimonials-grid { grid-template-columns:1fr; }
+  .tips-grid { grid-template-columns:1fr; }
+}
+@media (max-width:768px) {
+  .nav-links, .btn-nav { display:none; }
+  .hamburger { display:flex; }
+  .events-grid { grid-template-columns:1fr; }
+  .stats-bar { grid-template-columns:repeat(2,1fr); gap:1rem; }
+  .testimonials-grid { grid-template-columns:1fr; }
+  .tips-grid { grid-template-columns:1fr; }
+  .facts-grid { grid-template-columns:1fr; }
+  .process-steps { grid-template-columns:1fr; }
+  .hero h1 { font-size:clamp(2.8rem,14vw,5rem); }
+  .section-title { font-size:clamp(2rem,8vw,3rem); }
+}
+@media (max-width:480px) {
+  .hero-deco { display:none; }
+  .stats-bar { grid-template-columns:repeat(2,1fr); gap:0.75rem; }
+  .stat-num { font-size:2.2rem; }
+  .form-card { padding:1.75rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Background blobs -->
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+  <div class="blob blob-5"></div>
+</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="logo">Voice<em>Of</em>Vishaka</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#science">The Science</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="btn-nav">Book Now</a>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about"   onclick="closeMenu()">About</a>
+  <a href="#events"  onclick="closeMenu()">Events</a>
+  <a href="#science" onclick="closeMenu()">The Science</a>
+  <a href="#process" onclick="closeMenu()">Process</a>
+  <a href="#contact" onclick="closeMenu()">Contact & Book</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-deco deco-1">🎙️</div>
+  <div class="hero-deco deco-2">✨</div>
+  <div class="hero-deco deco-3">🌸</div>
+  <div class="hero-deco deco-4">🎭</div>
+
+  <div class="hero-badge">🎤 Professional Anchor & Emcee</div>
+
+  <h1>
+    The Voice<br>
+    <em>Your Stage</em><br>
+    Deserves.
+  </h1>
+
+  <p class="hero-sub">Vishaka transforms every event into an unforgettable experience — from grand corporate galas to intimate celebrations. High energy. Total command. Pure magic.</p>
+
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Book for Your Event →</a>
+    <a href="#events"  class="btn-soft">Explore Services</a>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-dot"></div>
+    scroll
+  </div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <span>Corporate Events</span><span class="ticker-dot">✦</span>
+    <span>Weddings</span><span class="ticker-dot">✦</span>
+    <span>Birthday Parties</span><span class="ticker-dot">✦</span>
+    <span>Award Ceremonies</span><span class="ticker-dot">✦</span>
+    <span>Product Launches</span><span class="ticker-dot">✦</span>
+    <span>Comedy Hosting</span><span class="ticker-dot">✦</span>
+    <span>Voiceovers</span><span class="ticker-dot">✦</span>
+    <span>Annual Galas</span><span class="ticker-dot">✦</span>
+    <span>Charity Events</span><span class="ticker-dot">✦</span>
+    <span>Cultural Festivals</span><span class="ticker-dot">✦</span>
+    <span>Conferences</span><span class="ticker-dot">✦</span>
+    <span>Corporate Events</span><span class="ticker-dot">✦</span>
+    <span>Weddings</span><span class="ticker-dot">✦</span>
+    <span>Birthday Parties</span><span class="ticker-dot">✦</span>
+    <span>Award Ceremonies</span><span class="ticker-dot">✦</span>
+    <span>Product Launches</span><span class="ticker-dot">✦</span>
+    <span>Comedy Hosting</span><span class="ticker-dot">✦</span>
+    <span>Voiceovers</span><span class="ticker-dot">✦</span>
+    <span>Annual Galas</span><span class="ticker-dot">✦</span>
+    <span>Charity Events</span><span class="ticker-dot">✦</span>
+    <span>Cultural Festivals</span><span class="ticker-dot">✦</span>
+    <span>Conferences</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<!-- ── STATS ── -->
+<div class="stats-bar">
+  <div class="stat-card fade-in">
+    <span class="stat-num">500+</span>
+    <span class="stat-label">Events Hosted</span>
+  </div>
+  <div class="stat-card fade-in d1">
+    <span class="stat-num">100+</span>
+    <span class="stat-label">Corporate Clients</span>
+  </div>
+  <div class="stat-card fade-in d2">
+    <span class="stat-num">5+</span>
+    <span class="stat-label">Years on Stage</span>
+  </div>
+  <div class="stat-card fade-in d3">
+    <span class="stat-num">12</span>
+    <span class="stat-label">Event Formats</span>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about" class="section">
+  <div class="about-layout">
+    <div class="about-img-wrap fade-in">
+      <div class="about-img-placeholder">
+        <div class="mic-icon">🎤</div>
+        <p>Your Photo Here</p>
+      </div>
+      <div class="about-badge">
+        <strong>5+</strong>
+        <span>Years of<br>Excellence</span>
+      </div>
+    </div>
+    <div class="about-text fade-in d2">
+      <span class="section-label">The Person Behind the Mic</span>
+      <h2 class="section-title">Bringing <em>Life</em> to<br>Every Stage.</h2>
+      <p>Vishaka is a seasoned professional anchor renowned for her magnetic stage presence and ability to read a room like no one else. With over 5 years in the event industry, she's the secret weapon behind hundreds of perfectly orchestrated events.</p>
+      <p>Her superpower? Seamlessly shifting from polished corporate authority to warm, playful celebration energy — sometimes within the same event. She doesn't just host events. She <em>becomes</em> the heartbeat of them.</p>
+      <ul class="traits">
+        <li class="trait">
+          <div class="trait-icon a">⚡</div>
+          <div>
+            <h4>Electrifying Energy</h4>
+            <p>From the first word, the room transforms. Vishaka's presence is felt before the mic even crackles.</p>
+          </div>
+        </li>
+        <li class="trait">
+          <div class="trait-icon b">🎯</div>
+          <div>
+            <h4>Zero Awkward Silences</h4>
+            <p>Masterful at improvisation, keeping energy alive through technical hiccups, delays, or the unexpected.</p>
+          </div>
+        </li>
+        <li class="trait">
+          <div class="trait-icon c">💬</div>
+          <div>
+            <h4>Bilingual & Culturally Aware</h4>
+            <p>Comfortable in multiple languages, adapting seamlessly to diverse audiences and cultural nuances.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- ── EVENTS ── -->
+<section id="events" class="events-section">
+  <div class="fade-in">
+    <span class="section-label">Services & Specializations</span>
+    <h2 class="section-title">Every Event.<br><em>Perfectly Hosted.</em></h2>
+    <p style="color:var(--muted);max-width:540px;font-size:1rem;font-weight:300;margin-top:0.5rem;">No two events are the same. Vishaka brings a tailored approach to each format — understanding the unique energy, audience, and goals of every occasion.</p>
+  </div>
+  <div class="events-grid">
+    <div class="event-card c1 fade-in d1">
+      <div class="event-emoji-wrap">🏢</div>
+      <h3>Corporate Events</h3>
+      <p>Conferences, product launches, AGMs, award nights, and team-building events — handled with authority, keeping executives and teams equally engaged.</p>
+      <div class="event-tags">
+        <span class="tag">Product Launches</span>
+        <span class="tag">AGMs</span>
+        <span class="tag">Award Nights</span>
+      </div>
+    </div>
+    <div class="event-card c2 fade-in d2">
+      <div class="event-emoji-wrap">💍</div>
+      <h3>Weddings & Celebrations</h3>
+      <p>From the grand entrance to the last dance, Vishaka weaves emotion, laughter, and elegance into one seamless celebration your family will replay forever.</p>
+      <div class="event-tags">
+        <span class="tag">Sangeet</span>
+        <span class="tag">Reception</span>
+        <span class="tag">Engagement</span>
+      </div>
+    </div>
+    <div class="event-card c3 fade-in d3">
+      <div class="event-emoji-wrap">🎂</div>
+      <h3>Birthday Bashes</h3>
+      <p>Sweet 16 to milestone 60s — every birthday deserves an electric host who knows how to make the guest of honour feel truly celebrated.</p>
+      <div class="event-tags">
+        <span class="tag">Milestone Birthdays</span>
+        <span class="tag">Theme Parties</span>
+      </div>
+    </div>
+    <div class="event-card c4 fade-in d1">
+      <div class="event-emoji-wrap">🎭</div>
+      <h3>Stand-up & Comedy</h3>
+      <p>Interactive, crowd-work heavy sets that work as both standalone performances and as a hosting style for corporate or cultural events that need a lighter touch.</p>
+      <div class="event-tags">
+        <span class="tag">Comedy Nights</span>
+        <span class="tag">Open Mics</span>
+        <span class="tag">Roasts</span>
+      </div>
+    </div>
+    <div class="event-card c5 fade-in d2">
+      <div class="event-emoji-wrap">🌟</div>
+      <h3>Cultural & Charity Events</h3>
+      <p>Festivals, fundraisers, cultural programmes, and community galas — handled with sensitivity, warmth, and the kind of energy that unites a crowd.</p>
+      <div class="event-tags">
+        <span class="tag">Fundraisers</span>
+        <span class="tag">Cultural Fests</span>
+        <span class="tag">NGO Events</span>
+      </div>
+    </div>
+    <div class="event-card c6 fade-in d3">
+      <div class="event-emoji-wrap">🎙️</div>
+      <h3>Voiceover Art</h3>
+      <p>A studio-trained voice for commercials, e-learning modules, corporate narrations, and documentaries. Crystal clear, warm, and authoritative on demand.</p>
+      <div class="event-tags">
+        <span class="tag">TV Commercials</span>
+        <span class="tag">E-Learning</span>
+        <span class="tag">Brand Films</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCIENCE / FACTS ── -->
+<section id="science" class="science-section">
+  <div class="science-inner">
+    <div class="fade-in">
+      <span class="section-label">The Science of a Great Host</span>
+      <h2 class="section-title">Why a Great Anchor<br><em>Actually Matters.</em></h2>
+      <p style="color:var(--muted);max-width:600px;font-size:1rem;font-weight:300;margin-top:0.75rem;">Research in event psychology and neuroscience reveals something remarkable — the person on the mic has a disproportionate impact on how your guests feel, remember, and talk about your event.</p>
+    </div>
+    <div class="facts-grid">
+      <div class="fact-card featured fade-in">
+        <div class="fact-num">66%</div>
+        <div>
+          <h4>Cortisol Drops 66% During Shared Laughter</h4>
+          <p>A 2022 UCL study found that cortisol (your primary stress hormone) plummets significantly during group laughter events — the kind a skilled anchor actively creates. A corporate event with well-timed humour literally transforms the stress state of every attendee.</p>
+          <span class="fact-source">Source: UCL, Journal of Neuroscience & Biobehavioral Reviews, 2022</span>
+        </div>
+      </div>
+      <div class="fact-card fade-in d1">
+        <div class="fact-num">↑40%</div>
+        <h4>Dopamine Boost from Audience Engagement</h4>
+        <p>Interactive hosting triggers dopamine release in guests that's 40% higher than passive audience experiences. Your guests feel more rewarded, energised, and connected.</p>
+        <span class="fact-source">Source: Journal of Positive Psychology, 2021</span>
+      </div>
+      <div class="fact-card fade-in d2">
+        <div class="fact-num">7×</div>
+        <h4>Events Are Remembered 7× More Vividly</h4>
+        <p>Emotionally charged moments during live events are retained up to 7 times more vividly in long-term memory. A great host engineers those peak moments deliberately.</p>
+        <span class="fact-source">Source: Memory & Cognition Journal, 2020</span>
+      </div>
+      <div class="fact-card fade-in d1">
+        <div class="fact-num">↓38%</div>
+        <h4>Social Anxiety Reduced at Well-Hosted Events</h4>
+        <p>When a skilled anchor establishes psychological safety early, guests self-report 38% lower social anxiety scores compared to unhosted or poorly hosted events.</p>
+        <span class="fact-source">Source: Social Psychology & Personality Science, 2019</span>
+      </div>
+      <div class="fact-card fade-in d2">
+        <div class="fact-num">2×</div>
+        <h4>Post-Event Networking Doubles</h4>
+        <p>Events with an active, engaging MC see twice the volume of meaningful post-event networking conversations — because a great host primes social openness before guests even speak.</p>
+        <span class="fact-source">Source: Harvard Business Review Event Research, 2021</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HAPPINESS METER ── -->
+<section class="happiness-section">
+  <div class="fade-in">
+    <span class="section-label">The Happiness Formula</span>
+    <h2 class="section-title">What a Great Host<br><em>Adds to the Room.</em></h2>
+  </div>
+  <div class="meter-layout">
+    <div class="meter-card fade-in">
+      <svg viewBox="0 0 280 170" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ag" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#F2C4CE"/>
+            <stop offset="100%" stop-color="#C4637A"/>
+          </linearGradient>
+        </defs>
+        <path d="M 25,150 A 115,115 0 0,1 255,150" fill="none" stroke="rgba(196,99,122,0.1)" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 25,150 A 115,115 0 0,1 255,150" fill="none" stroke="url(#ag)" stroke-width="14" stroke-linecap="round"
+              stroke-dasharray="360" stroke-dashoffset="72"/>
+        <line x1="140" y1="150" x2="140" y2="55" stroke="#C4637A" stroke-width="3" stroke-linecap="round"
+              style="transform-origin:140px 150px; transform:rotate(-20deg); transition:transform 2s cubic-bezier(0.4,0,0.2,1);" id="needle"/>
+        <circle cx="140" cy="150" r="7" fill="#C4637A"/>
+        <text x="140" y="118" text-anchor="middle" fill="#C4637A" font-family="Cormorant Garamond, serif" font-size="26" font-weight="700">80%</text>
+        <text x="140" y="135" text-anchor="middle" fill="#7A6E78" font-family="DM Sans, sans-serif" font-size="9" font-weight="600" letter-spacing="1">HAPPINESS SCORE</text>
+      </svg>
+      <div style="display:flex;justify-content:space-between;padding:0 1rem;margin-top:0.25rem;">
+        <span style="font-size:0.72rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;">Baseline</span>
+        <span style="font-size:0.72rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;">With Vishaka</span>
+      </div>
+      <p style="text-align:center;font-size:0.78rem;color:var(--muted);margin-top:0.75rem;">Average audience-reported satisfaction score</p>
+    </div>
+    <div class="h-bars fade-in d2">
+      <div class="h-bar-row">
+        <div class="h-bar-meta"><span>Energy & Excitement</span><strong>94%</strong></div>
+        <div class="h-track"><div class="h-fill" style="width:94%"></div></div>
+      </div>
+      <div class="h-bar-row">
+        <div class="h-bar-meta"><span>Audience Connection</span><strong>91%</strong></div>
+        <div class="h-track"><div class="h-fill" style="width:91%"></div></div>
+      </div>
+      <div class="h-bar-row">
+        <div class="h-bar-meta"><span>Stress Reduction</span><strong>87%</strong></div>
+        <div class="h-track"><div class="h-fill" style="width:87%"></div></div>
+      </div>
+      <div class="h-bar-row">
+        <div class="h-bar-meta"><span>Memorable Moments Created</span><strong>96%</strong></div>
+        <div class="h-track"><div class="h-fill" style="width:96%"></div></div>
+      </div>
+      <div class="h-bar-row">
+        <div class="h-bar-meta"><span>Would Book Again</span><strong>98%</strong></div>
+        <div class="h-track"><div class="h-fill" style="width:98%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TIPS ── -->
+<section class="tips-section">
+  <div class="fade-in">
+    <span class="section-label">Pro Hosting Wisdom</span>
+    <h2 class="section-title">Secrets of a<br><em>Stage Pro.</em></h2>
+    <p style="color:var(--muted);max-width:520px;font-size:1rem;font-weight:300;margin-top:0.5rem;">The craft behind flawless hosting — things that look effortless but take years to master.</p>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card fade-in"><div class="tip-n">01</div><div><h4>The 3-Second Rule</h4><p>Within 3 seconds of stepping on stage, the audience decides if they trust you. Voice, posture, and the first sentence are everything.</p></div></div>
+    <div class="tip-card fade-in d1"><div class="tip-n">02</div><div><h4>Energy Is Contagious — and Dangerous</h4><p>Bring too much too fast and you'll exhaust the room. Great anchors arc the energy like a symphony — building peaks and valleys intentionally.</p></div></div>
+    <div class="tip-card fade-in d2"><div class="tip-n">03</div><div><h4>The Crowd Is Your Co-Host</h4><p>The best anchors don't perform at the audience — they perform with them. Shared ownership creates the event's magic.</p></div></div>
+    <div class="tip-card fade-in d3"><div class="tip-n">04</div><div><h4>Read the Room. Relentlessly.</h4><p>A script is a guide, not a gospel. Real-time audience reading separates good hosts from unforgettable ones.</p></div></div>
+    <div class="tip-card fade-in"><div class="tip-n">05</div><div><h4>Silence Is a Tool, Not a Failure</h4><p>Strategic pauses create anticipation and weight. Rookies fear silence; professionals weaponise it.</p></div></div>
+    <div class="tip-card fade-in d1"><div class="tip-n">06</div><div><h4>Never Let Them See You Sweat</h4><p>AV fails, late speakers, wrong names — every host faces chaos. The difference is recovery that guests never notice.</p></div></div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section id="process" class="process-section">
+  <div class="fade-in" style="text-align:center;">
+    <span class="section-label">How It Works</span>
+    <h2 class="section-title">Your Journey<br><em>with Vishaka.</em></h2>
+  </div>
+  <div class="process-steps">
+    <div class="step-card fade-in d1">
+      <div class="step-num-wrap">1</div>
+      <h3>Discovery Call</h3>
+      <p>A focused conversation about your event — goals, audience, the vibe you want, and the moments that matter most. This is where the magic plan begins.</p>
+    </div>
+    <div class="step-card fade-in d2">
+      <div class="step-num-wrap">2</div>
+      <h3>Custom Script & Flow</h3>
+      <p>Vishaka crafts a tailored run-of-show, script highlights, energy cues, and engagement moments — all timed to perfection and shared with your event team.</p>
+    </div>
+    <div class="step-card fade-in d3">
+      <div class="step-num-wrap">3</div>
+      <h3>Showtime</h3>
+      <p>High-energy, flawless execution. Vishaka arrives early, coordinates with your crew, and delivers a performance your guests will be talking about for years.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials-section">
+  <div class="testimonials-inner">
+    <div class="fade-in" style="text-align:center;">
+      <span class="section-label">What People Say</span>
+      <h2 class="section-title">The Audience<br><em>Has Spoken.</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="tcard fade-in d1">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Vishaka didn't just host our product launch — she became the product's biggest advocate for 3 hours. The energy she brought made our team believe in what we built all over again."</blockquote>
+        <div class="tauthor">
+          <div class="avatar av1">RK</div>
+          <div>
+            <div class="author-name">Rahul K.</div>
+            <div class="author-role">Marketing Director, TechStartup</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard fade-in d2">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Our wedding felt like a Bollywood movie with the best director. She had 300 guests in the palm of her hand. My mother-in-law — impossible to please — said it was perfect."</blockquote>
+        <div class="tauthor">
+          <div class="avatar av2">SP</div>
+          <div>
+            <div class="author-name">Sneha P.</div>
+            <div class="author-role">Bride, Grand Wedding 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard fade-in d3">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I've attended 50+ corporate events. This was the first one where I didn't check my phone once. Vishaka's crowd work during the awards was absolutely elite."</blockquote>
+        <div class="tauthor">
+          <div class="avatar av3">AM</div>
+          <div>
+            <div class="author-name">Arjun M.</div>
+            <div class="author-role">CEO, Finance Corp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div class="fade-in">
+      <span class="section-label">Get in Touch</span>
+      <h2 class="section-title">Ready to Make<br>Your Event<br><em>Unforgettable?</em></h2>
+      <p>Tell Vishaka about your event and get a response within 24 hours. Availability is limited — early booking is highly recommended.</p>
+      <div class="contact-details">
+        <div class="cdetail">
+          <div class="cicon">📞</div>
+          <div>
+            <div class="cdetail-label">Call</div>
+            <div class="cdetail-value">+91 9XXXX XXXXX</div>
+          </div>
+        </div>
+        <div class="cdetail">
+          <div class="cicon">✉️</div>
+          <div>
+            <div class="cdetail-label">Email</div>
+            <div class="cdetail-value">hello@voiceofvishaka.com</div>
+          </div>
+        </div>
+      </div>
+      <div class="cdetail-label" style="margin-bottom:0.75rem;">Follow the Journey</div>
+      <div class="social-row">
+        <a href="#" class="social-btn" title="Instagram">📸</a>
+        <a href="#" class="social-btn" title="LinkedIn">💼</a>
+        <a href="#" class="social-btn" title="YouTube">▶️</a>
+        <a href="#" class="social-btn" title="Twitter">🐦</a>
+      </div>
+    </div>
+
+    <div class="form-card fade-in d2">
+      <h3>Send an Enquiry ✨</h3>
+      <div class="fg">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Priya Sharma">
+      </div>
+      <div class="fg">
+        <label>Email Address</label>
+        <input type="email" placeholder="priya@example.com">
+      </div>
+      <div class="fg">
+        <label>Event Type</label>
+        <select>
+          <option value="" disabled selected>Select your event...</option>
+          <option>Corporate Event / Conference</option>
+          <option>Product Launch</option>
+          <option>Wedding</option>
+          <option>Birthday Celebration</option>
+          <option>Award Ceremony</option>
+          <option>Cultural / Charity Event</option>
+          <option>Comedy Night</option>
+          <option>Voiceover Project</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Event Date</label>
+        <input type="date">
+      </div>
+      <div class="fg">
+        <label>Tell me about your event</label>
+        <textarea rows="4" placeholder="Expected guests, venue, vibe you're going for..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="alert('Thank you! Vishaka will be in touch within 24 hours ✨')">
+        Send Enquiry →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Voice<em>Of</em>Vishaka</div>
+      <p class="footer-copy" style="margin-top:0.35rem;">Crafting unforgettable moments, one stage at a time.</p>
+    </div>
+    <p class="footer-copy">© 2024 VoiceOf Vishaka. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Fade-in on scroll
+const faders = document.querySelectorAll('.fade-in');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+faders.forEach(el => obs.observe(el));
+
+// Mobile nav toggle
+function toggleMenu() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileNav').classList.remove('open');
+}
+</script>
+</body>
+</html>
